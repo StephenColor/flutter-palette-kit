@@ -1,0 +1,72 @@
+[English](README.md) | **简体中文**
+
+# PaletteKit for Flutter（命令面板 / ⌘K 套件）
+
+**一个把边界情况处理正确的命令面板：排序可预期、结果不会串、键盘导航不会和输入框打架。**
+
+<p align="center">
+  <img src="showcase/screens-overview.png" alt="九屏总览：笔记首页、带最近的命令面板、模糊搜索、标签筛选、空结果、深色主题、320dp × 3.0 倍字号、命令执行中与异步加载" width="880">
+</p>
+
+本仓库是公开展示页；源码为商业包，在
+[Gumroad 出售 — $2.90](https://stephencolor.gumroad.com/l/flutter-palette-kit)，
+也可在 [Codester](https://www.codester.com/items/78139/palettekit-flutter-command-palette) 购买。仓库内不含任何 `.dart` 源码。
+
+---
+
+## 它解决的三个问题
+
+**1. 排序没人猜得透。** 短命令排在长笔记后面，只因为查询命中了正文第三行的子串。PaletteKit 对标题、别名、副标题和标签按明确权重打分：完全匹配、前缀、词首、驼峰、缩写都排在零散子序列之上，并高亮命中的字符，排序结果一眼可解释。
+
+**2. 结果会串。** 异步搜索 800 毫秒后才返回，用户已经又敲了三个字母，旧结果盖在新结果上。每个查询都做防抖并带代际标记，用户已经离开的查询结果会被丢弃；provider 报错时可重试，本地结果继续留在屏幕上。
+
+**3. 导航和输入框抢键。** 上下键移动的是光标而不是选中行，选中行滚出视野，Esc 关错东西。面板把键盘处理装在输入框之上，自动跳过禁用项、保持高亮可见，并把焦点限制在浮层内。
+
+<p align="center">
+  <img src="showcase/screen-3-query.png" width="270" alt="模糊搜索：命中字符高亮，并合并异步归档结果">
+  <img src="showcase/screen-4-tag-filter.png" width="270" alt="标签分面筛选">
+  <img src="showcase/screen-6-dark.png" width="270" alt="深色模式下的命令面板">
+</p>
+
+## 包含内容
+
+- `showPalette()`：带焦点陷阱的 Ctrl/Cmd+K 浮层；`PalettePanel` 可嵌入页面、底部弹层或 Stack。
+- `PaletteItem` 注册表：分组、副标题、别名、标签、快捷键提示、图标、启用/危险态、`keepOpen`、`run`、`payload`。
+- 纯 Dart 模糊匹配（前缀 / 词首 / 驼峰 / 缩写 / 子序列）+ 高亮区间 + 跨字段多词匹配。
+- 查询语法：自由文本、引号短语、`tag:finance` 与 `#finance`。
+- 分组结果与计数、标签分面、按 id 去重、禁用项排最后且键盘跳过。
+- 防抖异步 provider：过期结果丢弃、部分失败、可重试。
+- `PaletteUsageStore` 最近使用，频次与时间加权有上限。
+- `PaletteThemeData` 深浅主题扩展；`PaletteShortcuts` 在硬件键盘层绑定快捷键。
+- *Lumen* 笔记演示 App、192 项单元/控制器/Widget 测试、`flutter analyze` 零问题。
+
+## 截图
+
+| | |
+| --- | --- |
+| ![首页](showcase/screen-1-home.png) | ![最近使用](showcase/screen-2-palette-recent.png) |
+| ![空结果](showcase/screen-5-no-results.png) | ![命令执行中](showcase/screen-8-running.png) |
+| ![异步加载](showcase/screen-9-loading.png) | ![320dp 3.0 倍字号](showcase/screen-7-narrow-320.png) |
+
+## 包结构
+
+```
+lib/
+  src/core/        纯 Dart：查询解析、模糊匹配、排序、使用记录
+  src/model/       PaletteItem 与执行结果
+  src/controller/  PaletteController（ChangeNotifier）
+  src/theme/       PaletteThemeData（ThemeExtension）
+  src/widgets/     面板、行、高亮、键盘绑定、浮层路由
+  src/demo/        Lumen 笔记演示
+test/              18 个文件、192 项测试
+```
+
+搜索核心只依赖 `dart:core`，可以脱离 widget 树单测；widget 层不会重复实现排序。
+
+## 环境要求
+
+Flutter 3.35 或更新（在 3.50.0 上验证）、Dart 3.9 或更新、零第三方依赖。包内不含 `android/` 或 `ios/` 目录，下载包内 README 有两步安装说明。
+
+## 授权
+
+商业授权：可在无限个应用中使用源码、修改、闭源发布；不得转售或公开源码本身。详见 [`LICENSE-COMMERCIAL.md`](LICENSE-COMMERCIAL.md)。
