@@ -2,6 +2,10 @@
 
 # PaletteKit for Flutter（命令面板 / ⌘K 套件）
 
+> ### 🎮 [在线交互试玩 →](https://stephencolor.github.io/flutter-ai-starter-kit/)
+>
+> 这一系列套件的可点击 HTML 演示：流式 Markdown 对话、一次完整语音回合、一块看板，十款套件一页看完。不用安装、不用注册。
+
 **一个把边界情况处理正确的命令面板：排序可预期、结果不会串、键盘导航不会和输入框打架。**
 
 <p align="center">
