@@ -42,7 +42,7 @@
 - 防抖异步 provider：过期结果丢弃、部分失败、可重试。
 - `PaletteUsageStore` 最近使用，频次与时间加权有上限。
 - `PaletteThemeData` 深浅主题扩展；`PaletteShortcuts` 在硬件键盘层绑定快捷键。
-- *Lumen* 笔记演示 App、192 项单元/控制器/Widget 测试、`flutter analyze` 零问题。
+- *Lumen* 笔记演示 App、194 项单元/控制器/Widget 测试、`flutter analyze` 零问题。
 
 ## 截图
 
@@ -62,7 +62,7 @@ lib/
   src/theme/       PaletteThemeData（ThemeExtension）
   src/widgets/     面板、行、高亮、键盘绑定、浮层路由
   src/demo/        Lumen 笔记演示
-test/              18 个文件、192 项测试
+test/              18 个文件、194 项测试
 ```
 
 搜索核心只依赖 `dart:core`，可以脱离 widget 树单测；widget 层不会重复实现排序。
@@ -79,7 +79,7 @@ Flutter 3.35 或更新（在 3.50.0 上验证）、Dart 3.9 或更新、零第�
 
 ## Flutter Production Suite 全家桶
 
-十款零依赖 Flutter 套件，合计 1,699 项测试。本仓是其中之一——[10-in-1 全家桶](https://stephencolor.gumroad.com/l/flutter-production-suite) 一次拿到全部十款，**$14.90**，逐款单买则要 $19.00。
+十款零依赖 Flutter 套件，合计 1,731 项测试。本仓是其中之一——[10-in-1 全家桶](https://stephencolor.gumroad.com/l/flutter-production-suite) 一次拿到全部十款，**$14.90**，逐款单买则要 $19.00。
 
 <p align="center">
   <a href="https://stephencolor.gumroad.com/l/flutter-production-suite">

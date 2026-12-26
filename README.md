@@ -56,7 +56,7 @@ and traps focus in the overlay.
 - Debounced async providers with stale-result protection, partial failure and retry.
 - `PaletteUsageStore` recents with a bounded recency and frequency boost.
 - `PaletteThemeData` light and dark `ThemeExtension`; `PaletteShortcuts` at the hardware level.
-- *Lumen* demo notes app, 192 unit/controller/widget tests, `flutter analyze` clean.
+- *Lumen* demo notes app, 194 unit/controller/widget tests, `flutter analyze` clean.
 
 ## Screens
 
@@ -76,7 +76,7 @@ lib/
   src/theme/       PaletteThemeData ThemeExtension
   src/widgets/     panel, rows, highlight, keyboard bindings, overlay route
   src/demo/        Lumen notes app
-test/              18 files, 192 tests
+test/              18 files, 194 tests
 ```
 
 The search core imports only `dart:core`, so ranking is testable without a widget tree, and
@@ -97,7 +97,7 @@ resell or publish the source itself. Full terms in [`LICENSE-COMMERCIAL.md`](LIC
 
 ## The Flutter Production Suite
 
-Ten zero-dependency Flutter kits, 1,699 tests between them. This one is part of the series — the
+Ten zero-dependency Flutter kits, 1,731 tests between them. This one is part of the series — the
 [10-in-1 bundle](https://stephencolor.gumroad.com/l/flutter-production-suite) is all ten for **$14.90**, against $19.00 bought one at a time.
 
 <p align="center">
