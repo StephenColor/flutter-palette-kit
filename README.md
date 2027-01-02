@@ -93,6 +93,36 @@ the two-step install.
 Commercial licence: use the source in unlimited apps, modify it, ship closed source. Do not
 resell or publish the source itself. Full terms in [`LICENSE-COMMERCIAL.md`](LICENSE-COMMERCIAL.md).
 
+## Verified Tests & Fixed-Bug Log
+
+- **Test suite — 194 tests: 194 passed, 0 skipped, 0 failing.** `flutter analyze`: clean (verified on Flutter 3.50.0 / Dart 3.14.0).
+- **Real bugs found after the suite was green: 1** — async race · search.
+- **From the bug log (quoted from the audit record):**
+
+> removeTag / clearTags rewrote the query text but never re-ran the async provider, so results fetched for the old query stayed on screen under the new one.
+
+Counts match the [2026 archive](https://stephencolor.github.io/ios-flutter-2026-archive/) snapshot: 1,731 tests and 20 real bugs across the ten Flutter kits (December 2026 audit).
+
+## Known Limitations / Out of Scope
+
+- **This repository is the showcase, not the product.** README, licence and screenshots live here; the full source (`lib/`, 18 test files, 194 tests) is the commercial package. No `.dart` files live here.
+- **Stack and requirements:** Flutter 3.35+ (verified on 3.50.0 / Dart 3.14.0), Dart 3.9+; zero third-party packages, and the search core imports only `dart:core`.
+- **Recents storage is an interface.** `PaletteUsageStore` ships with an in-memory implementation; wire your own (`shared_preferences`, a file, etc.) to persist usage.
+- **The demo (*Lumen*) is local:** notes, archive search and the sync command are simulations — no network calls, no keys, no accounts. Replace `providers` with your API, `PaletteUsageStore` with your storage, and `run` handlers with your navigation and commands.
+- **Async providers are yours to supply.** The kit debounces queries, carries a generation token and discards an answer for a query the user has left; a failing provider shows a retryable error while local results stay on screen.
+- **The package ships without `android/` or `ios/` folders**; the README inside the download explains the two-step install.
+
+## Before You Buy (FAQ)
+
+**What is in the ZIP, and can I try it before buying?**
+The Gumroad ZIP carries the full source (`lib/`), the 18-file, 194-test suite, screenshots, README (EN + ZH), `CHANGELOG.md` and the commercial licence. Before buying, [try the clickable demo](https://stephencolor.github.io/flutter-ai-starter-kit/) — the series demo page in HTML, no install.
+
+**What licence do I get, and can I use it in client work?**
+Commercial licence, one-time purchase: unlimited personal, client and commercial applications; modification and closed-source distribution allowed, no resale or publication of the source. Full terms: `LICENSE-COMMERCIAL.md`.
+
+**What about refunds, payment methods and the bundle?**
+30-day money-back guarantee — reply to your Gumroad receipt. Gumroad checkout accepts card payments; PayPal is not offered at checkout. Or get all ten Flutter kits for **$14.90** in the [Flutter Production Suite bundle](https://stephencolor.gumroad.com/l/flutter-production-suite?utm_source=github&utm_medium=repo&utm_campaign=flutter-palette-kit) (vs $19.00 bought one at a time).
+
 ---
 
 ## The Flutter Production Suite

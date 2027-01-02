@@ -75,6 +75,36 @@ Flutter 3.35 或更新（在 3.50.0 上验证）、Dart 3.9 或更新、零第�
 
 商业授权：可在无限个应用中使用源码、修改、闭源发布；不得转售或公开源码本身。详见 [`LICENSE-COMMERCIAL.md`](LICENSE-COMMERCIAL.md)。
 
+## 已验证测试与已修 Bug 日志
+
+- **测试套件 —— 194 项测试：通过 194、跳过 0、失败 0。** `flutter analyze`：无问题（Flutter 3.50.0 / Dart 3.14.0 实测）。
+- **测试全绿之后才抓出并修掉的真 Bug：1 个** —— 异步竞态 · 搜索。
+- **Bug 日志摘录（据审计记录译出）：**
+
+> removeTag / clearTags 改写了查询文本，却从未重新触发异步 provider，于是旧查询拉回的结果继续留在新查询的界面上。
+
+以上数字与公开的 [2026 归档站](https://stephencolor.github.io/ios-flutter-2026-archive/) 一致：十款 Flutter 套件合计 1,731 项测试、20 个真 Bug（2026 年 12 月审计）。
+
+## 已知局限 / 不在范围内
+
+- **本仓库是展示页，不是商品本身。** 这里只有 README、授权与截图；完整源码（`lib/`、18 个测试文件、194 项测试）在付费压缩包里。本仓没有任何 `.dart` 文件。
+- **技术栈与要求：** Flutter 3.35+（Flutter 3.50.0 / Dart 3.14.0 实测），Dart 3.9+；零第三方依赖，搜索核心只 import `dart:core`。
+- **最近使用记录是接口。** `PaletteUsageStore` 自带内存实现；要持久化就用你自己的存储（`shared_preferences`、文件等）实现它。
+- **演示（*Lumen*）是本地运行：** 笔记、归档搜索与同步命令都是模拟 —— 没有网络请求、没有密钥、没有账号。把 `providers` 换成你的 API、`PaletteUsageStore` 换成你的存储、`run` 处理器换成你的导航与命令即可。
+- **异步 provider 由你提供。** 套件负责防抖、携带 generation 令牌并丢弃用户已经离开的查询的迟到结果；provider 失败时显示可重试的错误，本地结果仍留在屏幕上。
+- **包内不含 `android/` 与 `ios/` 目录**；下载包内的 README 说明了两步安装法。
+
+## 购买前须知（FAQ）
+
+**压缩包里有什么？买之前能先试用吗？**
+Gumroad 压缩包里是完整源码（`lib/`）、194 项测试（18 个文件）、截图、中英文 README、`CHANGELOG.md` 与商业授权。买前可以先[点开在线演示](https://stephencolor.github.io/flutter-ai-starter-kit/)：同系列演示页，HTML 版，无需安装。
+
+**拿到的是什么授权？能用在客户项目里吗？**
+商业授权，一次买断：可用于不限数量的个人、客户与商业应用；可修改、可闭源发布，不得转售或公开源码。完整条款见 `LICENSE-COMMERCIAL.md`。
+
+**退款、支付方式和全家桶怎么算？**
+30 天退款保证 —— 回复 Gumroad 收据即可退款。Gumroad 结账目前仅支持银行卡付款，结账页不提供 PayPal。也可以看 [Flutter Production Suite 全家桶](https://stephencolor.gumroad.com/l/flutter-production-suite?utm_source=github&utm_medium=repo&utm_campaign=flutter-palette-kit)：十款一起 **$14.90**（单买合计 $19.00）。
+
 ---
 
 ## Flutter Production Suite 全家桶
